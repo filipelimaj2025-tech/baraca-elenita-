@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barraca da Helenita — Cardápio e Pedidos</title>
+  <style>
+    :root {
+      --areia: #fdf6e7;
+      --areia-escura: #f4e5c6;
+      --dende: #e09f1f;
+      --terracota: #c85a32;
+      --terracota-escura: #9e4120;
+      --azul-bahia: #15658a;
+      --texto: #2b2118;
+      --suave: #5f4f3f;
+      --borda: #e2cfa9;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--areia);
+      color: var(--texto);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .aviso-demo {
+      background: var(--azul-bahia);
+      color: var(--branco);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--dende) 0%, var(--terracota) 100%);
+      color: var(--branco);
+      padding: 20px 16px 28px;
+    }
+
+    .topo {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca h1 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+
+    .marca p {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .acoes-topo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primario {
+      background: var(--branco);
+      color: var(--terracota-escura);
+    }
+
+    .btn-secundario {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--branco);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-dende {
+      background: var(--dende);
+      color: var(--texto);
+    }
+
+    .btn-terracota {
+      background: var(--terracota);
+      color: var(--branco);
+    }
+
+    .btn-claro {
+      background: var(--areia-escura);
+      color: var(--texto);
+      border-color: var(--borda);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .hero p {
+      margin: 0;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .secao {
+      margin-bottom: 32px;
+    }
+
+    .secao-cabecalho {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .secao h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--terracota-escura);
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filtro-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      color: var(--texto);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filtro-btn.ativo {
+      background: var(--terracota);
+      color: var(--branco);
+      border-color: var(--terracota);
+    }
+
+    .grade-cardapio {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card-item {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .foto-caixa {
+      height: 170px;
+      background: var(--areia-escura);
+      overflow: hidden;
+    }
+
+    .foto-caixa img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .corpo-card {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topo-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .topo-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .preco {
+      font-weight: 700;
+      color: var(--terracota-escura);
+      white-space: nowrap;
+    }
+
+    .descricao {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--suave);
+      flex: 1;
+    }
+
+    .grade-pedido {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .grade-pedido {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .painel {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .painel h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .lista-rascunho {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-rascunho {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--areia);
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+    }
+
+    .controles-qtd {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-qtd {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .campo input,
+    .campo textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--branco);
+      color: var(--texto);
+    }
+
+    .total-linha {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding-top: 10px;
+      border-top: 1px solid var(--borda);
+      margin-bottom: 14px;
+    }
+
+    .meu-pedido-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--areia);
+      border: 1px solid var(--borda);
+    }
+
+    .selo-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--dende);
+      color: var(--texto);
+    }
+
+    .mapa-grade {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .mapa-grade {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mapa-frame {
+      width: 100%;
+      height: 300px;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+    }
+
+    footer {
+      background: var(--areia-escura);
+      border-top: 1px solid var(--borda);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--suave);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-demo">
+    Demonstração local no navegador: pedidos ficam salvos apenas neste aparelho para teste (sem cobrança real ou envio externo).
+  </div>
+
+  <header>
+    <div class="topo">
+      <div class="marca">
+        <h1>Barraca da Helenita</h1>
+        <p>Sabor solar da Bahia — Barra, Salvador</p>
+      </div>
+      <div class="acoes-topo">
+        <a class="btn btn-primario" href="#secao-pedido">Fazer Pedido (<span id="contador-itens">0</span>)</a>
+        <a class="btn btn-secundario" href="funcionarios.html">Ir para Painel da Equipe</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h2>Peça pelo celular ou na mesa com o tempero da casa</h2>
+      <p>Escolha seus pratos e bebidas baianas, monte seu pedido e acompanhe o status assim que for enviado para a cozinha.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" id="cardapio">
+      <div class="secao-cabecalho">
+        <h2>Cardápio da Casa</h2>
+        <div class="filtros" role="group" aria-label="Filtrar cardápio">
+          <button class="filtro-btn ativo" data-categoria="Todos">Todos</button>
+          <button class="filtro-btn" data-categoria="Pratos">Pratos</button>
+          <button class="filtro-btn" data-categoria="Petiscos">Petiscos</button>
+          <button class="filtro-btn" data-categoria="Bebidas">Bebidas</button>
+        </div>
+      </div>
+      <div class="grade-cardapio" id="grade-cardapio"></div>
+    </section>
+
+    <section class="secao" id="secao-pedido">
+      <h2>Seu Pedido</h2>
+      <div class="grade-pedido">
+        <div class="painel">
+          <h3>Itens Selecionados</h3>
+          <ul class="lista-rascunho" id="lista-rascunho"></ul>
+          <div class="total-linha">
+            <span>Total estimado</span>
+            <span id="total-rascunho">R$ 0,00</span>
+          </div>
+          <button type="button" class="btn btn-claro" id="btn-limpar-rascunho">Limpar seleção</button>
+        </div>
+
+        <div class="painel">
+          <h3>Enviar Pedido para a Barraca</h3>
+          <form id="form-pedido">
+            <div class="campo">
+              <label for="cliente-nome">Seu nome</label>
+              <input type="text" id="cliente-nome" placeholder="Ex.: Mariana Souza" required />
+            </div>
+            <div class="campo">
+              <label for="cliente-local">Mesa ou guarda-sol / retirada</label>
+              <input type="text" id="cliente-local" placeholder="Ex.: Guarda-sol 08 ou Mesa 03" required />
+            </div>
+            <div class="campo">
+              <label for="cliente-obs">Observações do pedido (opcional)</label>
+              <textarea id="cliente-obs" rows="2" placeholder="Ex.: Sem pimenta, limão à parte..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-terracota">Enviar Pedido</button>
+          </form>
+
+          <div class="meu-pedido-box" id="meu-pedido-box">
+            <strong>Acompanhamento do seu último pedido:</strong>
+            <p id="meu-pedido-conteudo" style="margin: 8px 0 0; color: var(--suave);">Você ainda não enviou nenhum pedido nesta sessão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="como-chegar">
+      <h2>Como Chegar</h2>
+      <div class="mapa-grade">
+        <div class="painel">
+          <h3>Endereço</h3>
+          <p><strong>Barraca da Helenita</strong><br />Av. Sete de Setembro, 1240 - Barra<br />Salvador - BA, 40140-110</p>
+          <p><strong>Horário:</strong> Terça a domingo, das 9h às 18h</p>
+          <a class="btn btn-dende" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Av.+Sete+de+Setembro,+1240+-+Barra,+Salvador+-+BA,+40140-110">
+            Abrir no Google Maps
+          </a>
+        </div>
+        <iframe
+          class="mapa-frame"
+          title="Mapa da Barraca da Helenita em Salvador"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av.+Sete+de+Setembro,+1240+-+Barra,+Salvador+-+BA,+40140-110&output=embed">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Barraca da Helenita • Ambiente de demonstração com armazenamento local no navegador.
+  </footer>
+
+  <script>
+    const CHAVE_PEDIDOS = "helenita_pedidos_v1";
+    const CHAVE_RASCUNHO = "helenita_rascunho_v1";
+    const CHAVE_ULTIMO_PEDIDO_CLIENTE = "helenita_ultimo_pedido_cliente_v1";
+
+    const CARDAPIO = [
+      {
+        id: "moqueca-camarao",
+        nome: "Moqueca de Camarão",
+        categoria: "Pratos",
+        preco: 68.0,
+        descricao: "Camarões frescos no leite de coco, azeite de dendê, pimentões e coentro com arroz e pirão.",
+        foto: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "moqueca-peixe",
+        nome: "Moqueca de Peixe",
+        categoria: "Pratos",
+        preco: 58.0,
+        descricao: "Postas de peixe branco cozidas lentamente no dendê e leite de coco, acompanhadas de farofa e arroz.",
+        foto: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acaraje-completo",
+        nome: "Acarajé Completo",
+        categoria: "Petiscos",
+        preco: 24.0,
+        descricao: "Bolinho de feijão-fradinho frito no dendê, servido com vatapá, caruru, camarão seco e vinagrete.",
+        foto: "https://images.unsplash.com/photo-1541529086526-8abd803e5813?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "bobo-camarao",
+        nome: "Bobó de Camarão",
+        categoria: "Pratos",
+        preco: 64.0,
+        descricao: "Creme aveludado de aipim temperado com dendê e leite de coco, envolto em camarões suculentos.",
+        foto: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "casquinha-siri",
+        nome: "Casquinha de Siri",
+        categoria: "Petiscos",
+        preco: 22.0,
+        descricao: "Carne de siri refogada com temperos da casa, coberta com farinha crocante e gratinada.",
+        foto: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "isca-peixe",
+        nome: "Iscas de Peixe Crocantes",
+        categoria: "Petiscos",
+        preco: 38.0,
+        descricao: "Tiras de peixe empanadas leves e douradas, servidas com rodelas de limão e molho da casa.",
+        foto: "https://images.unsplash.com/photo-1579208575657-c595a0543663?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "agua-coco",
+        nome: "Água de Coco Gelada",
+        categoria: "Bebidas",
+        preco: 10.0,
+        descricao: "Coco verde bem gelado, servido na casca ou em copo com gelo para refrescar na beira-mar.",
+        foto: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "suco-manga-hortela",
+        nome: "Suco Natural de Manga com Hortelã",
+        categoria: "Bebidas",
+        preco: 14.0,
+        descricao: "Polpa de manga batida na hora com folhas frescas de hortelã e gelo.",
+        foto: "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function svgFallback(titulo) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+        <rect width="600" height="360" fill="#f4e5c6"/>
+        <circle cx="300" cy="145" r="58" fill="#e09f1f" opacity="0.45"/>
+        <path d="M210 215 Q300 165 390 215 Z" fill="#c85a32"/>
+        <text x="300" y="265" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#2b2118">${titulo.replace(/[<>&"]/g, "")}</text>
+        <text x="300" y="295" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5f4f3f">Barraca da Helenita</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function lerJSON(chave, padrao) {
+      try {
+        const bruto = localStorage.getItem(chave);
+        return bruto ? JSON.parse(bruto) : padrao;
+      } catch {
+        return padrao;
+      }
+    }
+
+    function salvarJSON(chave, valor) {
+      localStorage.setItem(chave, JSON.stringify(valor));
+    }
+
+    let categoriaAtiva = "Todos";
+    let rascunho = lerJSON(CHAVE_RASCUNHO, []);
+
+    function renderizarCardapio() {
+      const grade = document.getElementById("grade-cardapio");
+      const itens = categoriaAtiva === "Todos"
+        ? CARDAPIO
+        : CARDAPIO.filter((item) => item.categoria === categoriaAtiva);
+
+      grade.innerHTML = itens.map((item) => `
+        <article class="card-item">
+          <div class="foto-caixa">
+            <img
+              src="${item.foto}"
+              alt="${item.nome}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${svgFallback(item.nome)}';"
+            />
+          </div>
+          <div class="corpo-card">
+            <div class="topo-card">
+              <h3>${item.nome}</h3>
+              <span class="preco">${formatarMoeda(item.preco)}</span>
+            </div>
+            <p class="descricao">${item.descricao}</p>
+            <button type="button" class="btn btn-dende" onclick="adicionarItem('${item.id}')">
+              Adicionar ao pedido
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function adicionarItem(id) {
+      const prato = CARDAPIO.find((i) => i.id === id);
+      if (!prato) return;
+      const existente = rascunho.find((i) => i.id === id);
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        rascunho.push({ id: prato.id, nome: prato.nome, preco: prato.preco, qtd: 1 });
+      }
+      salvarJSON(CHAVE_RASCUNHO, rascunho);
+      renderizarRascunho();
+    }
+
+    function alterarQtd(id, delta) {
+      const idx = rascunho.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      rascunho[idx].qtd += delta;
+      if (rascunho[idx].qtd <= 0) {
+        rascunho.splice(idx, 1);
+      }
+      salvarJSON(CHAVE_RASCUNHO, rascunho);
+      renderizarRascunho();
+    }
+
+    function renderizarRascunho() {
+      const lista = document.getElementById("lista-rascunho");
+      const totalEl = document.getElementById("total-rascunho");
+      const contadorEl = document.getElementById("contador-itens");
+
+      const totalQtd = rascunho.reduce((acc, item) => acc + item.qtd, 0);
+      const totalValor = rascunho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+
+      contadorEl.textContent = String(totalQtd);
+      totalEl.textContent = formatarMoeda(totalValor);
+
+      if (rascunho.length === 0) {
+        lista.innerHTML = `<li style="color: var(--suave);">Nenhum item selecionado ainda. Clique em "Adicionar ao pedido" no cardápio.</li>`;
+        return;
+      }
+
+      lista.innerHTML = rascunho.map((item) => `
+        <li class="item-rascunho">
+          <div>
+            <strong>${item.nome}</strong><br />
+            <small>${formatarMoeda(item.preco)} cada</small>
+          </div>
+          <div class="controles-qtd">
+            <button type="button" class="btn-qtd" aria-label="Diminuir ${item.nome}" onclick="alterarQtd('${item.id}', -1)">−</button>
+            <span style="min-width: 24px; text-align: center; font-weight: 700;">${item.qtd}</span>
+            <button type="button" class="btn-qtd" aria-label="Aumentar ${item.nome}" onclick="alterarQtd('${item.id}', 1)">+</button>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderizarMeuPedido() {
+      const box = document.getElementById("meu-pedido-conteudo");
+      const ultimoId = localStorage.getItem(CHAVE_ULTIMO_PEDIDO_CLIENTE);
+      const pedidos = lerJSON(CHAVE_PEDIDOS, []);
+      const pedido = pedidos.find((p) => p.id === ultimoId);
+
+      if (!pedido) {
+        box.textContent = "Você ainda não enviou nenhum pedido nesta sessão.";
+        return;
+      }
+
+      const itensTexto = pedido.itens.map((i) => `${i.qtd}x ${i.nome}`).join(", ");
+      box.innerHTML = `
+        <div><strong>Código:</strong> ${pedido.id} • <span class="selo-status">${pedido.status}</span></div>
+        <div style="margin-top: 6px;"><strong>Local:</strong> ${pedido.local}</div>
+        <div><strong>Itens:</strong> ${itensTexto}</div>
+        <div><strong>Total:</strong> ${formatarMoeda(pedido.total)}</div>
+      `;
+    }
+
+    document.querySelectorAll(".filtro-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("ativo"));
+        btn.classList.add("ativo");
+        categoriaAtiva = btn.dataset.categoria;
+        renderizarCardapio();
+      });
+    });
+
+    document.getElementById("btn-limpar-rascunho").addEventListener("click", () => {
+      rascunho = [];
+      salvarJSON(CHAVE_RASCUNHO, rascunho);
+      renderizarRascunho();
+    });
+
+    document.getElementById("form-pedido").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (rascunho.length === 0) {
+        alert("Adicione pelo menos um item do cardápio antes de enviar o pedido.");
+        return;
+      }
+
+      const nome = document.getElementById("cliente-nome").value.trim();
+      const local = document.getElementById("cliente-local").value.trim();
+      const obs = document.getElementById("cliente-obs").value.trim();
+      const total = rascunho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+
+      const novoPedido = {
+        id: "PED-" + Math.floor(1000 + Math.random() * 9000),
+        cliente: nome,
+        local: local,
+        obs: obs,
+        itens: rascunho.map((i) => ({ ...i })),
+        total: total,
+        status: "Anotado",
+        criadoEm: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      };
+
+      const pedidosAtuais = lerJSON(CHAVE_PEDIDOS, []);
+      pedidosAtuais.unshift(novoPedido);
+      salvarJSON(CHAVE_PEDIDOS, pedidosAtuais);
+      localStorage.setItem(CHAVE_ULTIMO_PEDIDO_CLIENTE, novoPedido.id);
+
+      rascunho = [];
+      salvarJSON(CHAVE_RASCUNHO, rascunho);
+      document.getElementById("form-pedido").reset();
+
+      renderizarRascunho();
+      renderizarMeuPedido();
+      alert(`Pedido ${novoPedido.id} enviado! A equipe já pode visualizá-lo no painel operacional.`);
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === CHAVE_PEDIDOS) {
+        renderizarMeuPedido();
+      }
+      if (event.key === CHAVE_RASCUNHO) {
+        rascunho = lerJSON(CHAVE_RASCUNHO, []);
+        renderizarRascunho();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        rascunho = lerJSON(CHAVE_RASCUNHO, []);
+        renderizarRascunho();
+        renderizarMeuPedido();
+      }
+    });
+
+    renderizarCardapio();
+    renderizarRascunho();
+    renderizarMeuPedido();
+  </script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barraca da Helenita — Painel da Equipe</title>
+  <style>
+    :root {
+      --areia: #fdf6e7;
+      --areia-escura: #f4e5c6;
+      --dende: #e09f1f;
+      --terracota: #c85a32;
+      --terracota-escura: #9e4120;
+      --azul-bahia: #15658a;
+      --texto: #2b2118;
+      --suave: #5f4f3f;
+      --borda: #e2cfa9;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--areia);
+      color: var(--texto);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .aviso-interno {
+      background: var(--terracota-escura);
+      color: var(--branco);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--azul-bahia) 0%, #0e4661 100%);
+      color: var(--branco);
+      padding: 20px 16px;
+    }
+
+    .topo {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topo h1 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .topo p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-claro {
+      background: var(--branco);
+      color: var(--azul-bahia);
+    }
+
+    .btn-dende {
+      background: var(--dende);
+      color: var(--texto);
+    }
+
+    .btn-perigo {
+      background: #fbe7e2;
+      color: var(--terracota-escura);
+      border-color: #e3b2a5;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .resumo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .cartao-resumo {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cartao-resumo span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--suave);
+    }
+
+    .cartao-resumo strong {
+      font-size: 1.5rem;
+      color: var(--terracota-escura);
+    }
+
+    .barra-filtros {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filtro-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      color: var(--texto);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filtro-btn.ativo {
+      background: var(--azul-bahia);
+      color: var(--branco);
+      border-color: var(--azul-bahia);
+    }
+
+    .lista-pedidos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .pedido-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pedido-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--borda);
+      padding-bottom: 8px;
+    }
+
+    .selo {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .selo-Anotado { background: #fff0c2; color: #785200; }
+    .selo-Em\ Preparo { background: #dceefa; color: #0d4b6b; }
+    .selo-Pronto { background: #daf3e6; color: #165937; }
+    .selo-Entregue { background: #ece6dc; color: #4f4438; }
+
+    .itens-pedido {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .acoes-pedido {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    select.status-select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      font-size: 16px;
+      background: var(--areia);
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-interno">
+    Uso interno da equipe • Demonstração local via navegador (sem conexão com servidor externo).
+  </div>
+
+  <header>
+    <div class="topo">
+      <div>
+        <h1>Painel Operacional — Barraca da Helenita</h1>
+        <p>Acompanhamento de pedidos recebidos do site do cliente</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="btn btn-dende" id="btn-atualizar">Atualizar Agora</button>
+        <a class="btn btn-claro" href="vitrine.html">Abrir Site do Cliente</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="resumo" id="resumo-pedidos"></div>
+
+    <div class="barra-filtros">
+      <div class="filtros" role="group" aria-label="Filtrar pedidos por status">
+        <button class="filtro-btn ativo" data-status="Todos">Todos</button>
+        <button class="filtro-btn" data-status="Anotado">Anotado</button>
+        <button class="filtro-btn" data-status="Em Preparo">Em Preparo</button>
+        <button class="filtro-btn" data-status="Pronto">Pronto</button>
+        <button class="filtro-btn" data-status="Entregue">Entregue</button>
+      </div>
+      <button type="button" class="btn btn-perigo" id="btn-limpar-entregues">Limpar Entregues</button>
+    </div>
+
+    <div class="lista-pedidos" id="lista-pedidos"></div>
+  </main>
+
+  <script>
+    const CHAVE_PEDIDOS = "helenita_pedidos_v1";
+    let filtroStatus = "Todos";
+
+    function lerPedidos() {
+      try {
+        const bruto = localStorage.getItem(CHAVE_PEDIDOS);
+        return bruto ? JSON.parse(bruto) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarPedidos(pedidos) {
+      localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidos));
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderizarResumo(pedidos) {
+      const total = pedidos.length;
+      const anotados = pedidos.filter((p) => p.status === "Anotado").length;
+      const preparo = pedidos.filter((p) => p.status === "Em Preparo").length;
+      const prontos = pedidos.filter((p) => p.status === "Pronto").length;
+
+      document.getElementById("resumo-pedidos").innerHTML = `
+        <div class="cartao-resumo"><span>Total de Pedidos</span><strong>${total}</strong></div>
+        <div class="cartao-resumo"><span>Anotados</span><strong>${anotados}</strong></div>
+        <div class="cartao-resumo"><span>Em Preparo</span><strong>${preparo}</strong></div>
+        <div class="cartao-resumo"><span>Prontos</span><strong>${prontos}</strong></div>
+      `;
+    }
+
+    function alterarStatus(id, novoStatus) {
+      const pedidos = lerPedidos().map((p) => (p.id === id ? { ...p, status: novoStatus } : p));
+      salvarPedidos(pedidos);
+      renderizarTudo();
+    }
+
+    function excluirPedido(id) {
+      const pedidos = lerPedidos().filter((p) => p.id !== id);
+      salvarPedidos(pedidos);
+      renderizarTudo();
+    }
+
+    function renderizarTudo() {
+      const todosPedidos = lerPedidos();
+      renderizarResumo(todosPedidos);
+
+      const filtrados = filtroStatus === "Todos"
+        ? todosPedidos
+        : todosPedidos.filter((p) => p.status === filtroStatus);
+
+      const container = document.getElementById("lista-pedidos");
+      if (filtrados.length === 0) {
+        container.innerHTML = `<p style="color: var(--suave);">Nenhum pedido encontrado para este filtro no momento.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtrados.map((p) => `
+        <article class="pedido-card">
+          <div class="pedido-topo">
+            <div>
+              <strong>${p.id}</strong> • <span>${p.criadoEm || ""}</span>
+            </div>
+            <span class="selo selo-${p.status.replace(/\s+/g, "\ ")}">${p.status}</span>
+          </div>
+          <div>
+            <strong>Cliente:</strong> ${p.cliente}<br />
+            <strong>Local:</strong> ${p.local}
+          </div>
+          <ul class="itens-pedido">
+            ${p.itens.map((item) => `<li>${item.qtd}x ${item.nome}</li>`).join("")}
+          </ul>
+          ${p.obs ? `<div style="font-size: 0.9rem; color: var(--terracota-escura);"><strong>Obs.:</strong> ${p.obs}</div>` : ""}
+          <div><strong>Total:</strong> ${formatarMoeda(p.total)}</div>
+          <div class="acoes-pedido">
+            <select class="status-select" aria-label="Status do pedido ${p.id}" onchange="alterarStatus('${p.id}', this.value)">
+              <option value="Anotado" ${p.status === "Anotado" ? "selected" : ""}>Anotado</option>
+              <option value="Em Preparo" ${p.status === "Em Preparo" ? "selected" : ""}>Em Preparo</option>
+              <option value="Pronto" ${p.status === "Pronto" ? "selected" : ""}>Pronto</option>
+              <option value="Entregue" ${p.status === "Entregue" ? "selected" : ""}>Entregue</option>
+            </select>
+            <button type="button" class="btn btn-perigo" onclick="excluirPedido('${p.id}')">Remover</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filtro-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("ativo"));
+        btn.classList.add("ativo");
+        filtroStatus = btn.dataset.status;
+        renderizarTudo();
+      });
+    });
+
+    document.getElementById("btn-atualizar").addEventListener("click", renderizarTudo);
+
+    document.getElementById("btn-limpar-entregues").addEventListener("click", () => {
+      const restantes = lerPedidos().filter((p) => p.status !== "Entregue");
+      salvarPedidos(restantes);
+      renderizarTudo();
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === CHAVE_PEDIDOS) {
+        renderizarTudo();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        renderizarTudo();
+      }
+    });
+
+    renderizarTudo();
+  </script>
+</body>
+</html>
